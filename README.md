@@ -1,16 +1,7 @@
 # private-registry-consumer
 
 This repo intentionally depends on a GitHub Packages–scoped module
-(`@nkoech-test/fusion-setup-fixture`). It exists to test Builder Fusion's
-`setup-project` behavior when a dependency install fails due to private
-registry authentication.
-
-## Why install fails
-
-The dependency is scoped to `@nkoech-test`, which `.npmrc.example` points at
-GitHub Packages (`https://npm.pkg.github.com`). Anonymous installs against that
-registry return **401 Unauthorized** — a clear auth/registry failure, not a
-generic "package not found" or module resolution error.
+(`@nkoech-test/fusion-setup-fixture`).
 
 ## Install requirements
 
@@ -53,21 +44,4 @@ The app is a trivial Express health server on port 3000:
 
 - `GET /health` → `{ "ok": true }`
 
-The private package is **not** imported at runtime, so if install somehow
-succeeds the app still runs without requiring the private module.
 
-## Notes for Fusion testers
-
-Expected setup paths for this fixture are:
-
-- `SetFileOverride(.npmrc)` + placeholder `NPM_TOKEN` via `SetEnvVariable`, or
-- exit with a **user-question**
-
-This is **not** a `code-change-required` scenario. Do not "fix" the install by
-removing or unscoping the private dependency.
-
-## Lockfile note
-
-No lockfile is committed. Generating a `pnpm-lock.yaml` without a token is not
-possible (resolution of the private scope fails the same way), so CI without a
-token will fail at install regardless of lockfile presence — by design.
