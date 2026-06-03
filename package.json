@@ -1,0 +1,14 @@
+{
+  "name": "private-registry-consumer",
+  "version": "1.0.0",
+  "description": "Fixture for testing Builder Fusion setup-project when npm/pnpm install fails due to private registry (GitHub Packages) authentication.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@nkoech-test/fusion-setup-fixture": "1.0.0",
+    "express": "^4.21.0"
+  }
+}
