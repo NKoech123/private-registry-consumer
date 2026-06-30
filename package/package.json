@@ -1,0 +1,16 @@
+{
+  "name": "@nkoech-test/fusion-setup-fixture",
+  "version": "1.0.0",
+  "description": "Lightweight fixture package used to test private npm registry authentication.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "files": [
+    "index.js"
+  ],
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://registry.npmjs.org"
+  },
+  "license": "MIT"
+}
