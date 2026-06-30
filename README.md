@@ -1,14 +1,29 @@
 # private-registry-consumer
 
-This repo intentionally depends on a GitHub Packages–scoped module
-(`@nkoech-test/fusion-setup-fixture`).
+This repo depends on a scoped npm module (`@nkoech-test/fusion-setup-fixture`)
+published to the public npm registry (`registry.npmjs.org`).
+
+The package source lives in [`package/`](./package).
+
+## Publishing the package
+
+From the `package/` folder, with an npm access token that can publish to the
+`@nkoech-test` scope:
+
+```bash
+cd package
+npm publish
+```
+
+- The scope `@nkoech-test` must be your npm username or an npm org you own.
+- `publishConfig.access` is set to `restricted` (private). Publishing a private
+  scoped package requires a **paid npm org**. To publish it publicly instead,
+  change `access` to `public` (a public package installs **without** a token).
 
 ## Install requirements
 
-Install requires an `NPM_TOKEN` with:
-
-- `read:packages` (classic Personal Access Token), or
-- `packages:read` (fine-grained PAT)
+Install requires an `NPM_TOKEN` (an npm **access token** from
+npmjs.com → Account → Access Tokens) only when the package is **private**.
 
 ## Setup steps
 
@@ -23,14 +38,8 @@ Install requires an `NPM_TOKEN` with:
    pnpm install
    ```
 
-Without a token, install should fail with **401 Unauthorized** from
-`npm.pkg.github.com`.
-
-With a valid `.npmrc` + `NPM_TOKEN`, install succeeds **only if** the package
-`@nkoech-test/fusion-setup-fixture@1.0.0` has actually been published to
-GitHub Packages under an org/repo you control. Until then, install will still
-fail with a 401/403 for that scope — which is the expected and sufficient
-condition for this test.
+For a **private** package, install fails with **401 Unauthorized** from
+`registry.npmjs.org` without a valid token.
 
 ## Running the app
 
@@ -43,5 +52,3 @@ pnpm dev    # or: pnpm start
 The app is a trivial Express health server on port 3000:
 
 - `GET /health` → `{ "ok": true }`
-
-
